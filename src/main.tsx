@@ -12,6 +12,7 @@ import History from './app/components/History';
 import About from './app/components/About';
 
 import './styles/styles.css';
+import './registerServiceWorker.ts';
 
 const router = createBrowserRouter(
   [
