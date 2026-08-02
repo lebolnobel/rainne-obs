@@ -87,16 +87,15 @@ const ModalClipboard = (props: ModalClipboardProps): React.ReactNode => {
           d'autres volontaires).
         </p>
 
-        <div ref={divRef} className="mt-8 mb-4 ml-8 mr-8 center">
+        <div className="mt-8 mb-4 ml-8 mr-8 center">
           <div className="relative">
             <div
               ref={divRef}
-              className="col-span-6 bg-gray-50 border border-gray-300 text-gray-500 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5"
+              className="col-span-6 bg-gray-50 border border-gray-300 text-gray-500 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 whitespace-pre-wrap break-words"
               onClick={selectText}
-              dangerouslySetInnerHTML={{
-                __html: contentToCopy.replace(/\n/g, '<br />'),
-              }}
-            />
+            >
+              {contentToCopy}
+            </div>
             <button
               className="absolute end-2 top-6 -translate-y-1/2 text-gray-500 hover:bg-gray-100 rounded-lg p-2 inline-flex items-center justify-center"
               onClick={() => {
