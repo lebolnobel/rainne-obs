@@ -9,6 +9,7 @@ import {
   defaultSettings,
   defaultSpeciesCounter,
   defaultWeather,
+  defaultCounter,
   MIGRATION,
 } from '../../utils/constants';
 import type { ArchiveType, SpeciesCounterType } from '../../utils/species';
@@ -93,7 +94,7 @@ const Obs = (): React.ReactNode => {
               species={species[s].name}
               scientificName={species[s].scientificName}
               imageUrl={species[s].imageUrl}
-              counts={counters[s][migration]}
+              counts={counters?.[s]?.[migration] || defaultCounter[migration]}
               onUpdate={(type, value) => handleUpdate(s, type, value)}
             />
           ))}

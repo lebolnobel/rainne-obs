@@ -72,6 +72,12 @@ const History = (): React.ReactNode => {
                           </p>
                         ) : (
                           data.map(([sp, values]) => {
+                            if (
+                              !Object.prototype.hasOwnProperty.call(species, sp)
+                            ) {
+                              return;
+                            }
+
                             return (
                               <div
                                 key={sp}

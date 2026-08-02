@@ -21,7 +21,7 @@ const SpeciesCard = (props: SpeciesCardProps): React.ReactNode => {
   const navigate = useNavigate();
 
   const handleUpdate = (type: keyof typeof counts, value: number) => {
-    onUpdate(type, value);
+    onUpdate(type, Math.max(0, value || 0));
   };
 
   const total =

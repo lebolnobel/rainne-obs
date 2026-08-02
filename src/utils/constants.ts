@@ -52,7 +52,7 @@ export const MAX_TEMP = 25;
 
 export const defaultArchives: Array<ArchiveType> = [];
 
-const defaultCounter: {
+export const defaultCounter: {
   aller: CounterType;
   retour: CounterType;
 } = {
