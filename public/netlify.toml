@@ -1,7 +1,37 @@
 [[redirects]]
-  from = "/*"
+  from = "/obs"
   to = "/index.html"
   status = 200
+  force = false
+
+[[redirects]]
+  from = "/species/*"
+  to = "/index.html"
+  status = 200
+  force = false
+
+[[redirects]]
+  from = "/learn"
+  to = "/index.html"
+  status = 200
+  force = false
+
+[[redirects]]
+  from = "/history"
+  to = "/index.html"
+  status = 200
+  force = false
+
+[[redirects]]
+  from = "/about"
+  to = "/index.html"
+  status = 200
+  force = false
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 404
   force = false
 
 [[headers]]

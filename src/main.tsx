@@ -44,6 +44,10 @@ const router = createBrowserRouter(
           path: 'about',
           element: <About />,
         },
+        {
+          path: '*',
+          element: <ErrorPage statusCode={404} />,
+        },
       ],
     },
   ],
