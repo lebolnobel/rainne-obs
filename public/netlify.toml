@@ -45,9 +45,9 @@
     X-Frame-Options = "DENY"
 
 [[headers]]
-  for = "/img/*"
+  for = "/assets/*"
   [headers.values]
-    Cache-Control = "public, s-max-age=604800"
+    Cache-Control = "public, s-max-age=31536000"
 
 [[headers]]
   for = "/sw.js"
@@ -60,6 +60,6 @@
     Cache-Control = "no-cache, no-store, must-revalidate"
 
 [[headers]]
-  for = "/manifest.webmanifest"
+  for = "/manifest.json"
   [headers.values]
     Cache-Control = "no-cache"
