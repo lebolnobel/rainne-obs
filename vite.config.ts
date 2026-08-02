@@ -55,16 +55,6 @@ const pwaOpt: Partial<VitePWAOptions> = {
           expiration: { maxEntries: 100, maxAgeSeconds: 60 * 60 * 24 * 30 },
         },
       },
-      {
-        // API requests: prefer network, fallback to cache
-        urlPattern: /\/api\/.*/i,
-        handler: 'NetworkFirst',
-        options: {
-          cacheName: 'api-cache',
-          networkTimeoutSeconds: 10,
-          expiration: { maxEntries: 50, maxAgeSeconds: 60 * 60 * 24 },
-        },
-      },
     ],
   },
   devOptions: {
