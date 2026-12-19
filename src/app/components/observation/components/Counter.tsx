@@ -13,7 +13,7 @@ const Counter = (props: CounterType): React.ReactNode => {
   const { label, count, icon, onChange } = props;
 
   const [isEditing, setIsEditing] = React.useState(false);
-  const [inputValue, setInputValue] = React.useState(count.toString());
+  const [inputValue, setInputValue] = React.useState(String(count));
 
   const handleBlur = () => {
     const newValue = Math.max(0, parseInt(inputValue) || 0);
@@ -21,7 +21,7 @@ const Counter = (props: CounterType): React.ReactNode => {
     onChange(newValue);
 
     setIsEditing(false);
-    setInputValue(newValue.toString());
+    setInputValue(String(newValue));
   };
 
   const handleKeyDown = (event: React.KeyboardEvent) => {
@@ -29,13 +29,13 @@ const Counter = (props: CounterType): React.ReactNode => {
       handleBlur();
     } else if (event.key === 'Escape') {
       setIsEditing(false);
-      setInputValue(count.toString());
+      setInputValue(String(count));
     }
   };
 
   const handleChange = () => {
     setIsEditing(true);
-    setInputValue(count.toString());
+    setInputValue(String(count));
   };
 
   const handleMore = () => onChange(count + 1);
@@ -47,31 +47,38 @@ const Counter = (props: CounterType): React.ReactNode => {
       <span className="flex grow text-sm truncate">{label}</span>
 
       <div className="flex items-center gap-1">
-        <CounterButton onClick={handleLess}>
+        <CounterButton
+          onClick={handleLess}
+          aria="Diminuer le compteur"
+          disabled={count <= 0}
+        >
           <FaMinus role="presentation" className="text-natagora" />
         </CounterButton>
 
         {isEditing ? (
           <input
             type="number"
+            min="0"
+            step="1"
+            name="count"
             value={inputValue}
             onFocus={(e) => e.target.select()}
             onChange={(e) => setInputValue(e.target.value)}
             onBlur={handleBlur}
             onKeyDown={handleKeyDown}
-            className="w-10 h-12 text-center font-medium bg-gray-100 border rounded focus:outline-none focus:ring-2 focus:ring-natagora/30"
-            min="0"
+            className="w-11 h-11 text-center font-medium bg-gray-100 border rounded focus:outline-none focus:ring-2 focus:ring-natagora/30"
             autoFocus
           />
         ) : (
           <button
+            type="button"
             onClick={handleChange}
-            className="w-10 h-12 text-center font-medium hover:bg-gray-100 rounded transition-colors focus:outline-none focus:ring-2 focus:ring-natagora/30"
+            className="w-11 h-11 text-center font-medium hover:bg-gray-200 rounded transition-colors focus:outline-none focus:ring-2 focus:ring-natagora/30"
           >
             {count}
           </button>
         )}
-        <CounterButton onClick={handleMore}>
+        <CounterButton aria="Augmenter le compteur" onClick={handleMore}>
           <FaPlus role="presentation" className="text-natagora" />
         </CounterButton>
       </div>

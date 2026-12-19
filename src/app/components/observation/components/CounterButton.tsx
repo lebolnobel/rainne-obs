@@ -3,15 +3,20 @@ import * as React from 'react';
 type CounterButtonType = {
   onClick: () => void;
   children: React.ReactNode;
+  aria: string;
+  disabled?: boolean;
 };
 
 const CounterButton = (props: CounterButtonType): React.ReactNode => {
-  const { onClick, children } = props;
+  const { onClick, children, aria, disabled = false } = props;
 
   return (
     <button
+      type="button"
       onClick={onClick}
-      className="hover:bg-gray-100 rounded p-3 transition-colors text-xl focus:outline-none focus:ring-2 focus:ring-natagora/30"
+      aria-label={aria}
+      disabled={disabled}
+      className="hover:bg-gray-200 rounded p-3 transition-colors text-xl focus:outline-none focus:ring-2 focus:ring-natagora/30 disabled:cursor-not-allowed disabled:opacity-40"
     >
       {children}
     </button>

@@ -20,7 +20,7 @@ const Home = (): React.ReactNode => {
             />
             <figcaption className="sr-only">Raînne</figcaption>
           </figure>
-          <div className="flex-auto px-6">
+          <div className="flex-auto md:px-6">
             <div className="flex flex-wrap">
               <h3 className="flex-auto text-2xl font-medium text-slate-900 mb-2 uppercase">
                 Bienvenue
@@ -71,7 +71,7 @@ const Home = (): React.ReactNode => {
               </div>
             </div>
 
-            <div className="pb-6 mb-6 border-b border-slate-200"></div>
+            <div className="pb-6 mb-6 md:border-b md:border-slate-200"></div>
 
             <div className="flex space-x-4 text-base font-medium">
               <div className="flex-auto flex space-x-4">
