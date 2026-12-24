@@ -85,24 +85,28 @@ const ObsHeader = (props: ObsHeaderProps): React.ReactNode => {
       icon: Weather[weather.wind]?.icon,
       label: 'Vent',
       value: Weather[weather.wind]?.name,
+      a11y: `Vent : ${Weather[weather.wind]?.name}. Modifier le type de vent`,
       action: () => setModal('weather'),
     },
     {
       icon: Weather[weather.rain]?.icon,
       label: 'Précipitations',
       value: Weather[weather.rain]?.name,
+      a11y: `Précipitations : ${Weather[weather.rain]?.name}. Modifier le type de précitations`,
       action: () => setModal('weather'),
     },
     {
       icon: TbTemperatureCelsius,
       label: 'Temp.',
       value: weather.temperature,
+      a11y: `Température : ${weather.temperature}°c. Modifier la température`,
       action: () => setModal('weather'),
     },
     {
       icon: GoCalendar,
       label: 'Date',
       value: readableDate(weather.date),
+      a11y: `Date : ${readableDate(weather.date)}. Modifier la date`,
       action: () => {
         alert('Vous ne pouvez pas encore changer la date');
       },
@@ -114,14 +118,17 @@ const ObsHeader = (props: ObsHeaderProps): React.ReactNode => {
       className={`mt-0 relative p-6 mb-8 ${migration === MIGRATION.ALLER ? 'bg-gradient-to-r from-slate-500 to-slate-800' : 'bg-gradient-to-r from-gray-900 to-gray-500'}`}
     >
       <div className="max-w-screen-sm mx-auto">
-        <div className="absolute -right-1 -top-2 text-gray-400 z-0 text-7xl opacity-25 uppercase">
+        <div
+          className="absolute -right-1 -top-2 text-gray-400 z-0 text-7xl opacity-25 uppercase"
+          aria-hidden="true"
+        >
           {settings.siteId ? `SB${settings.siteId}` : 'Comptage'}
         </div>
-        <h3 className="text-slate-200 uppercase my-2">
+        <h2 className="text-slate-200 uppercase my-2">
           Sauvetage des batraciens
-        </h3>
+        </h2>
         <div className="flex place-content-between mb-6">
-          <div className="basis-1/2 truncate text-gray-400">
+          <div className="basis-1/2 min-w-0 text-gray-400">
             <span className="text-sm font-normal uppercase">
               Nombre total d'observations
             </span>
@@ -136,7 +143,10 @@ const ObsHeader = (props: ObsHeaderProps): React.ReactNode => {
           {actions.map((action) => (
             <button
               key={action.label}
-              className="flex flex-col text-center items-center gap-2 w-1/5 transition-transform rounded-xl cursor-pointer hover:scale-110 focus:outline-none focus:ring-2 focus:ring-natagora/30"
+              type="button"
+              aria-label={action.a11y}
+              aria-haspopup={action.label !== 'Date' ? 'dialog' : undefined}
+              className="flex flex-col text-center items-center gap-2 w-1/5 transition-transform motion-reduce:transition-none rounded-xl cursor-pointer hover:scale-110 motion-reduce:hover:scale-100 focus:outline-none focus:ring-2 focus:ring-natagora/40"
               onClick={action.action}
             >
               <div className="bg-natagora/60 text-white p-4 rounded-full">
@@ -171,7 +181,7 @@ const ObsHeader = (props: ObsHeaderProps): React.ReactNode => {
             header={
               <>
                 <div className="text-2xl pr-4">
-                  <RiResetLeftLine role="presentation" size="24" />
+                  <RiResetLeftLine size="24" />
                 </div>
                 <div>
                   <h3 className="flex-auto text-2xl mr-10 font-medium text-slate-900 uppercase">
@@ -184,11 +194,7 @@ const ObsHeader = (props: ObsHeaderProps): React.ReactNode => {
             <>
               <section className="container mx-auto overflow-y-auto max-h-[60vh] overscroll-contain">
                 <div className="flex px-4">
-                  <GoNumber
-                    role="presentation"
-                    size="64"
-                    className="inline-flex mb-6 basis-1/4"
-                  />
+                  <GoNumber size="64" className="inline-flex mb-6 basis-1/4" />
                   <p className="text-gray-500 basis-3/4">
                     N'oubliez pas de partager vos données avant de commencer une
                     nouvelle session. Voulez-vous continuer&nbsp;?{' '}
@@ -243,7 +249,7 @@ const ObsHeader = (props: ObsHeaderProps): React.ReactNode => {
             header={
               <>
                 <div className="text-2xl pr-4">
-                  <GoGear role="presentation" size="24" />
+                  <GoGear size="24" />
                 </div>
                 <div>
                   <h3 className="flex-auto text-2xl mr-10 font-medium text-slate-900 uppercase">
@@ -268,7 +274,7 @@ const ObsHeader = (props: ObsHeaderProps): React.ReactNode => {
             header={
               <>
                 <div className="text-2xl pr-4">
-                  <TiWeatherShower role="presentation" size="24" />
+                  <TiWeatherShower size="24" />
                 </div>
                 <div>
                   <h3 className="flex-auto text-2xl mr-10 font-medium text-slate-900 uppercase">
@@ -293,6 +299,7 @@ const ObsHeader = (props: ObsHeaderProps): React.ReactNode => {
               </h4>
 
               <WeatherPicker
+                label="Type de précipitations"
                 value={weather.rain as string}
                 onChange={(value) => handleWeatherChange('rain', value)}
                 opts={Object.keys(Rain)}
@@ -303,6 +310,7 @@ const ObsHeader = (props: ObsHeaderProps): React.ReactNode => {
               </h4>
 
               <WeatherPicker
+                label="Vent"
                 value={weather.wind as string}
                 onChange={(value) => handleWeatherChange('wind', value)}
                 opts={Object.keys(Wind)}

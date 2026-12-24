@@ -16,7 +16,7 @@ const CounterButton = (props: CounterButtonType): React.ReactNode => {
       onClick={onClick}
       aria-label={aria}
       disabled={disabled}
-      className="hover:bg-gray-200 rounded p-3 transition-colors text-xl focus:outline-none focus:ring-2 focus:ring-natagora/30 disabled:cursor-not-allowed disabled:opacity-40"
+      className="enabled:hover:bg-gray-200 rounded p-3 transition-colors motion-reduce:transition-none text-xl focus:outline-none focus:ring-2 focus:ring-natagora/40 disabled:cursor-not-allowed disabled:opacity-40"
     >
       {children}
     </button>

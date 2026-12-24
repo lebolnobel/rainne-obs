@@ -4,18 +4,33 @@ import { FaMinus, FaPlus } from 'react-icons/fa';
 
 type CounterType = {
   label: string;
+  species: string;
   count: number;
   icon: React.ReactNode;
   onChange: (value: number) => void;
 };
 
 const Counter = (props: CounterType): React.ReactNode => {
-  const { label, count, icon, onChange } = props;
+  const { label, species, count, icon, onChange } = props;
+
+  const name = `${label}, ${species}`;
 
   const [isEditing, setIsEditing] = React.useState(false);
   const [inputValue, setInputValue] = React.useState(String(count));
 
-  const handleBlur = () => {
+  const countRef = React.useRef<HTMLButtonElement | null>(null);
+  // Set when the edition is left with the keyboard (Enter / Escape): the input
+  // is removed from the DOM, the focus must go back to the count
+  const restoreFocus = React.useRef(false);
+
+  React.useEffect(() => {
+    if (!isEditing && restoreFocus.current) {
+      restoreFocus.current = false;
+      countRef.current?.focus();
+    }
+  }, [isEditing]);
+
+  const save = () => {
     const newValue = Math.max(0, parseInt(inputValue) || 0);
 
     onChange(newValue);
@@ -24,10 +39,19 @@ const Counter = (props: CounterType): React.ReactNode => {
     setInputValue(String(newValue));
   };
 
+  const handleBlur = () => {
+    // Already handled by handleKeyDown
+    if (restoreFocus.current) return;
+    save();
+  };
+
   const handleKeyDown = (event: React.KeyboardEvent) => {
     if (event.key === 'Enter' || event.key === ' ') {
-      handleBlur();
+      event.preventDefault(); // Avoid scrolling the page on Space
+      restoreFocus.current = true;
+      save();
     } else if (event.key === 'Escape') {
+      restoreFocus.current = true;
       setIsEditing(false);
       setInputValue(String(count));
     }
@@ -43,16 +67,21 @@ const Counter = (props: CounterType): React.ReactNode => {
 
   return (
     <div className="flex items-center gap-2">
-      <span className="mx-1 p-1 rounded-full bg-natagora/20">{icon}</span>
+      <span
+        className="shrink-0 mx-1 p-1 rounded-full bg-natagora/20"
+        aria-hidden="true"
+      >
+        {icon}
+      </span>
       <span className="flex grow text-sm truncate">{label}</span>
 
-      <div className="flex items-center gap-1">
+      <div className="shrink-0 flex items-center gap-1">
         <CounterButton
           onClick={handleLess}
-          aria="Diminuer le compteur"
+          aria={`Diminuer le compteur : ${name}`}
           disabled={count <= 0}
         >
-          <FaMinus role="presentation" className="text-natagora" />
+          <FaMinus className="text-natagora" />
         </CounterButton>
 
         {isEditing ? (
@@ -61,25 +90,31 @@ const Counter = (props: CounterType): React.ReactNode => {
             min="0"
             step="1"
             name="count"
+            aria-label={`Nombre : ${name}`}
             value={inputValue}
             onFocus={(e) => e.target.select()}
             onChange={(e) => setInputValue(e.target.value)}
             onBlur={handleBlur}
             onKeyDown={handleKeyDown}
-            className="w-11 h-11 text-center font-medium bg-gray-100 border rounded focus:outline-none focus:ring-2 focus:ring-natagora/30"
+            className="w-11 h-11 text-center font-medium bg-gray-100 border rounded focus:outline-none focus:ring-2 focus:ring-natagora/40"
             autoFocus
           />
         ) : (
           <button
+            ref={countRef}
             type="button"
             onClick={handleChange}
-            className="w-11 h-11 text-center font-medium hover:bg-gray-200 rounded transition-colors focus:outline-none focus:ring-2 focus:ring-natagora/30"
+            aria-label={`${count} : ${name}. Modifier le nombre`}
+            className="w-11 h-11 text-center font-medium hover:bg-gray-200 rounded transition-colors motion-reduce:transition-none focus:outline-none focus:ring-2 focus:ring-natagora/40"
           >
             {count}
           </button>
         )}
-        <CounterButton aria="Augmenter le compteur" onClick={handleMore}>
-          <FaPlus role="presentation" className="text-natagora" />
+        <CounterButton
+          aria={`Augmenter le compteur : ${name}`}
+          onClick={handleMore}
+        >
+          <FaPlus className="text-natagora" />
         </CounterButton>
       </div>
     </div>

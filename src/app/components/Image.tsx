@@ -18,7 +18,7 @@ const Image = (props: ImageProps): React.ReactNode => {
       <img
         src={src}
         alt={alt}
-        className={`w-full h-full object-cover ${enableZoom ? 'transition-transform duration-200 group-hover:scale-125' : ''}`}
+        className={`w-full h-full object-cover ${enableZoom ? 'transition-transform motion-reduce:transition-none duration-200 group-hover:scale-125 motion-reduce:group-hover:scale-100' : ''}`}
       />
 
       <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/30 to-transparent">

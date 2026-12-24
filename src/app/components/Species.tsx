@@ -2,23 +2,27 @@ import * as React from 'react';
 import HotspotPoint from './learn/HotspotPoint';
 import Image from './Image';
 import ErrorPage from './ErrorPage';
+import useDocumentTitle from '../../hooks/useDocumentTitle';
 import { NavLink } from 'react-router-dom';
 import { useParams } from 'react-router';
 import { species } from '../../utils/species';
+import { scrollToTop } from '../../utils/misc';
 import { GoArrowLeft } from 'react-icons/go';
 
 const Species = (): React.ReactNode => {
   const { species: currentSpecies } = useParams();
 
   React.useEffect(() => {
-    window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
+    scrollToTop();
   }, [currentSpecies]);
 
-  if (
-    !currentSpecies ||
-    !Object.prototype.hasOwnProperty.call(species, currentSpecies)
-  )
-    return <ErrorPage />;
+  const isKnown =
+    !!currentSpecies &&
+    Object.prototype.hasOwnProperty.call(species, currentSpecies);
+
+  useDocumentTitle(isKnown ? species[currentSpecies].name : 'Page introuvable');
+
+  if (!isKnown) return <ErrorPage statusCode={404} />;
 
   const sp = species[currentSpecies];
 
@@ -101,7 +105,7 @@ const Species = (): React.ReactNode => {
                 <a
                   href="https://rainne.natagora.be/herpetofaune/especes"
                   title="Rainne, Natagora"
-                  className="text-natagora decoration-natagora/50 hover:decoration-2 hover:text-natagora/80 transition duration-400 ease-in-out hover:decoration-inherit focus:outline-none focus:ring-2 focus:ring-natagora/40"
+                  className="text-natagora decoration-natagora/50 hover:decoration-2 hover:text-natagora/80 hover:decoration-inherit focus:outline-none focus:ring-2 focus:ring-natagora/40"
                 >
                   fiches
                 </a>{' '}
@@ -115,7 +119,7 @@ const Species = (): React.ReactNode => {
                 title="Revenir à mes observations"
                 className="px-6 py-2 inline-flex font-semibold rounded-md border border-slate-200 hover:bg-slate-100 hover:shadow focus:outline-none focus:ring-2 focus:ring-natagora/40"
               >
-                <GoArrowLeft role="presentation" size="24" className="mr-2" />
+                <GoArrowLeft size="24" className="mr-2" />
                 Revenir à mes observations
               </NavLink>
             </div>

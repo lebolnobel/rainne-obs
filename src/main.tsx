@@ -1,6 +1,7 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import { createBrowserRouter, RouterProvider } from 'react-router-dom';
+import { IconContext } from 'react-icons';
 
 import RainneApp from './app/RainneApp';
 import ErrorPage from './app/components/ErrorPage';
@@ -64,11 +65,14 @@ const router = createBrowserRouter(
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
-    <RouterProvider
-      router={router}
-      future={{
-        v7_startTransition: true,
-      }}
-    />
+    {/* Icons are decorative by default */}
+    <IconContext.Provider value={{ attr: { 'aria-hidden': 'true' } }}>
+      <RouterProvider
+        router={router}
+        future={{
+          v7_startTransition: true,
+        }}
+      />
+    </IconContext.Provider>
   </React.StrictMode>,
 );

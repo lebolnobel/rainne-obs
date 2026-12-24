@@ -1,9 +1,11 @@
 import * as React from 'react';
+import useDocumentTitle from '../../hooks/useDocumentTitle';
 import ObsHeader from './observation/Header';
 import SpeciesCard from './observation/SpeciesCard';
 import useLocalStorage from '../../hooks/useLocalStorage';
 import { NavLink } from 'react-router-dom';
 import { species } from '../../utils/species';
+import { scrollToTop } from '../../utils/misc';
 import {
   defaultArchives,
   defaultSettings,
@@ -11,6 +13,7 @@ import {
   defaultWeather,
   defaultCounter,
   MIGRATION,
+  MENU,
 } from '../../utils/constants';
 import type { ArchiveType, SpeciesCounterType } from '../../utils/species';
 import type {
@@ -20,6 +23,8 @@ import type {
 } from '../../utils/constants';
 
 const Obs = (): React.ReactNode => {
+  useDocumentTitle(MENU.OBS.title);
+
   const [counters, setCounters] = useLocalStorage<SpeciesCounterType>(
     'counters',
     defaultSpeciesCounter,
@@ -42,7 +47,7 @@ const Obs = (): React.ReactNode => {
   );
 
   React.useEffect(() => {
-    window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
+    scrollToTop();
   }, []);
 
   const handleUpdate = (speciesId: string, type: string, value: number) => {
@@ -107,7 +112,7 @@ const Obs = (): React.ReactNode => {
             <NavLink
               to="/history"
               title="Rainne, Natagora"
-              className="text-natagora decoration-natagora/50 hover:decoration-2 hover:text-natagora/80 transition duration-400 ease-in-out hover:decoration-inherit focus:outline-none focus:ring-2 focus:ring-natagora/40"
+              className="text-natagora decoration-natagora/50 hover:decoration-2 hover:text-natagora/80 hover:decoration-inherit focus:outline-none focus:ring-2 focus:ring-natagora/40"
             >
               voir votre historique
             </NavLink>

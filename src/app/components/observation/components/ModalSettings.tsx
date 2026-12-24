@@ -36,8 +36,11 @@ const ModalSettings = (props: ModalSettingsProps): React.ReactNode => {
                   <div className="">
                     <label htmlFor="site-id">Site</label>
                     <div className="mt-2">
-                      <div className="flex items-center rounded-md bg-white pl-3 outline outline-1 -outline-offset-1 outline-gray-300 focus-within:outline focus-within:outline-2 focus-within:-outline-offset-2 focus-within:outline-indigo-600">
-                        <div className="shrink-0 select-none text-base text-gray-500">
+                      <div className="flex items-center rounded-md bg-white pl-3 border border-gray-300 focus-within:ring-2 focus-within:ring-natagora/40">
+                        <div
+                          className="shrink-0 select-none text-base text-gray-500"
+                          aria-hidden="true"
+                        >
                           SB
                         </div>
                         <input
@@ -45,19 +48,20 @@ const ModalSettings = (props: ModalSettingsProps): React.ReactNode => {
                           name="site-id"
                           type="text"
                           placeholder="XXX"
-                          className="block min-w-0 grow py-1.5 pl-1 pr-3 text-base text-gray-900 placeholder:text-gray-400 focus:outline focus:outline-0"
+                          aria-describedby="site-id-help"
+                          className="block min-w-0 grow py-1.5 pl-1 pr-3 rounded-xl text-base text-gray-900 placeholder:text-gray-400 focus:outline-none"
                           value={site}
                           onChange={(e) => setSite(e.target.value)}
                         />
                       </div>
                     </div>
-                    <p className="mt-1 text-sm text-gray-600">
+                    <p id="site-id-help" className="mt-1 text-sm text-gray-600">
                       Identifiant de votre site, ajoutez les chiffres. Vous
                       pouvez retrouver l'information sur la carte dynamique sur{' '}
                       <a
                         href="https://www.natagora.be/sauvetage-des-batraciens"
                         title="batraciens.be"
-                        className="underline text-natagora decoration-natagora/50 hover:decoration-2 hover:text-natagora/80 transition duration-400 ease-in-out hover:decoration-inherit focus:outline-none focus:ring-2 focus:ring-natagora/40"
+                        className="underline text-natagora decoration-natagora/50 hover:decoration-2 hover:text-natagora/80 hover:decoration-inherit focus:outline-none focus:ring-2 focus:ring-natagora/40"
                       >
                         batraciens.be
                       </a>
@@ -70,7 +74,7 @@ const ModalSettings = (props: ModalSettingsProps): React.ReactNode => {
                       <select
                         id="dispositif"
                         name="dispositif"
-                        className="col-start-1 row-start-1 w-full appearance-none rounded-md bg-white py-1.5 pl-3 pr-8 text-base text-gray-900 outline outline-1 -outline-offset-1 outline-gray-300 focus:outline focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-600"
+                        className="col-start-1 row-start-1 w-full appearance-none rounded-md bg-white mb-1 py-1.5 pl-3 pr-8 text-base text-gray-900 border border-gray-300 focus:outline-none focus:ring-2 focus:ring-natagora/40"
                         onChange={(e) => {
                           setSiteType(
                             e.target.value as SettingsType['siteType'],
@@ -128,7 +132,7 @@ const ModalSettings = (props: ModalSettingsProps): React.ReactNode => {
                             name="upload-data"
                             type="checkbox"
                             aria-describedby="cloud"
-                            className="col-start-1 row-start-1 appearance-none rounded border border-gray-300 bg-white checked:border-natagora/50 checked:bg-natagora/90 indeterminate:border-indigo-600 indeterminate:bg-indigo-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-natagora/50 disabled:border-gray-300 disabled:bg-gray-100 disabled:checked:bg-gray-100 forced-colors:appearance-auto"
+                            className="col-start-1 row-start-1 appearance-none rounded border border-gray-300 bg-white checked:border-natagora/50 checked:bg-natagora/90 indeterminate:border-indigo-600 indeterminate:bg-indigo-600 focus:outline-none focus:ring-2 focus:ring-natagora/40 disabled:border-gray-300 disabled:bg-gray-100 disabled:checked:bg-gray-100 forced-colors:appearance-auto"
                           />
                           <GoCheck className="text-white font-bold opacity-0 group-has-[:checked]:opacity-100 pointer-events-none col-start-1 row-start-1 size-3.5 self-center justify-self-center stroke-white group-has-[:disabled]:stroke-gray-950/25" />
                         </div>
@@ -159,7 +163,7 @@ const ModalSettings = (props: ModalSettingsProps): React.ReactNode => {
                         id="csv"
                         name="data-structure"
                         type="radio"
-                        className="relative size-4 appearance-none rounded-full border border-gray-300 bg-white before:absolute before:inset-1 before:rounded-full before:bg-white checked:border-natagora/50 checked:bg-natagora/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-natagora/50 disabled:border-gray-300 disabled:bg-gray-100 disabled:before:bg-gray-400 forced-colors:appearance-auto forced-colors:before:hidden [&:not(:checked)]:before:hidden"
+                        className="relative size-4 appearance-none rounded-full border border-gray-300 bg-white before:absolute before:inset-1 before:rounded-full before:bg-white checked:border-natagora/50 checked:bg-natagora/90 focus:outline-none focus:ring-2 focus:ring-natagora/40 disabled:border-gray-300 disabled:bg-gray-100 disabled:before:bg-gray-400 forced-colors:appearance-auto forced-colors:before:hidden [&:not(:checked)]:before:hidden"
                       />
                       <label htmlFor="csv" className="block text-gray-900">
                         .csv
@@ -170,7 +174,7 @@ const ModalSettings = (props: ModalSettingsProps): React.ReactNode => {
                         id="xls"
                         name="data-structure"
                         type="radio"
-                        className="relative size-4 appearance-none rounded-full border border-gray-300 bg-white before:absolute before:inset-1 before:rounded-full before:bg-white checked:border-natagora/50 checked:bg-natagora/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-natagora/50 disabled:border-gray-300 disabled:bg-gray-100 disabled:before:bg-gray-400 forced-colors:appearance-auto forced-colors:before:hidden [&:not(:checked)]:before:hidden"
+                        className="relative size-4 appearance-none rounded-full border border-gray-300 bg-white before:absolute before:inset-1 before:rounded-full before:bg-white checked:border-natagora/50 checked:bg-natagora/90 focus:outline-none focus:ring-2 focus:ring-natagora/40 disabled:border-gray-300 disabled:bg-gray-100 disabled:before:bg-gray-400 forced-colors:appearance-auto forced-colors:before:hidden [&:not(:checked)]:before:hidden"
                       />
                       <label htmlFor="xls" className="block text-gray-900">
                         .xlsx

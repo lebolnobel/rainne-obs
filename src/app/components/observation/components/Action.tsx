@@ -13,49 +13,40 @@ const HeaderAction = (props: ObsHeaderProps): React.ReactNode => {
     <div className="flex basis-1/2 justify-end">
       <div className="space-x-2">
         <button
-          type="submit"
+          type="button"
           title="Copier vos données au format textuel"
-          className="shadow-card w-10 h-10 sm:w-12 sm:h-12 mx-auto cursor-pointer select-none rounded-md bg-gray-600 hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-natagora/30"
+          aria-label="Copier vos données au format textuel"
+          aria-haspopup="dialog"
+          className="shadow-card w-10 h-10 sm:w-12 sm:h-12 mx-auto cursor-pointer select-none rounded-md bg-gray-600 hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-natagora/40"
           onClick={() => {
             onAction('copy');
           }}
         >
-          <GoCopy
-            role="presentation"
-            size="24"
-            title="Copier vos données au format textuel"
-            className="text-gray-50 inline-flex"
-          />
+          <GoCopy size="24" className="text-gray-50 inline-flex" />
         </button>
         <button
-          type="submit"
+          type="button"
           title="Paramètres du site de sauvetage"
-          className="shadow-card w-10 h-10 sm:w-12 sm:h-12 mx-auto cursor-pointer select-none rounded-md bg-gray-600 hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-natagora/30"
+          aria-label="Paramètres du site de sauvetage"
+          aria-haspopup="dialog"
+          className="shadow-card w-10 h-10 sm:w-12 sm:h-12 mx-auto cursor-pointer select-none rounded-md bg-gray-600 hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-natagora/40"
           onClick={() => {
             onAction('settings');
           }}
         >
-          <GoGear
-            role="presentation"
-            size="24"
-            title="Paramètres du site de sauvetage"
-            className="text-gray-50 inline-flex"
-          />
+          <GoGear size="24" className="text-gray-50 inline-flex" />
         </button>
         <button
-          type="submit"
+          type="button"
           title="Nouvelle session de comptage"
-          className="shadow-card w-10 h-10 sm:w-12 sm:h-12 mx-auto cursor-pointer select-none rounded-md bg-gray-600 hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-natagora/30"
+          aria-label="Nouvelle session de comptage"
+          aria-haspopup="dialog"
+          className="shadow-card w-10 h-10 sm:w-12 sm:h-12 mx-auto cursor-pointer select-none rounded-md bg-gray-600 hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-natagora/40"
           onClick={() => {
             onAction('session');
           }}
         >
-          <RiResetLeftLine
-            role="presentation"
-            size="24"
-            title="Nouvelle session de comptage"
-            className="text-gray-50 inline-flex"
-          />
+          <RiResetLeftLine size="24" className="text-gray-50 inline-flex" />
         </button>
       </div>
     </div>

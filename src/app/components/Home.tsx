@@ -1,7 +1,10 @@
 import * as React from 'react';
+import useDocumentTitle from '../../hooks/useDocumentTitle';
 import { NavLink } from 'react-router-dom';
 
 const Home = (): React.ReactNode => {
+  useDocumentTitle();
+
   return (
     <div className="container px-10 py-6 mx-auto md:rounded-lg shadow-sm text-gray-800 bg-gray-50">
       <section className="mx-auto block">
@@ -13,12 +16,11 @@ const Home = (): React.ReactNode => {
           <figure className="flex-none md:w-36 relative" role="none">
             <img
               src="/assets/img/rainne/logo.svg"
-              alt="Raînne"
+              alt=""
               title="Raînne"
               className="absolute inset-0 w-full object-cover"
               loading="lazy"
             />
-            <figcaption className="sr-only">Raînne</figcaption>
           </figure>
           <div className="flex-auto md:px-6">
             <div className="flex flex-wrap">
@@ -35,7 +37,7 @@ const Home = (): React.ReactNode => {
                   <a
                     href="https://observations.be/projects/16/locations/?"
                     title="Projet sur Observations.be"
-                    className="underline text-natagora font-medium decoration-natagora/50 hover:decoration-2 hover:text-natagora/80 transition duration-400 ease-in-out hover:decoration-inherit focus:outline-none focus:ring-2 focus:ring-natagora/40"
+                    className="underline text-natagora font-medium decoration-natagora/50 hover:decoration-2 hover:text-natagora/80 hover:decoration-inherit focus:outline-none focus:ring-2 focus:ring-natagora/40"
                   >
                     "Amphibiens sur la route"
                   </a>
@@ -44,19 +46,23 @@ const Home = (): React.ReactNode => {
                   <a
                     href="https://www.natagora.be/sauvetage-des-batraciens"
                     title="Carte interactives de l'ensemble des sites de sauvetage de batraciens"
-                    className="underline text-natagora font-medium decoration-natagora/50 hover:decoration-2 hover:text-natagora/80 transition duration-400 ease-in-out hover:decoration-inherit focus:outline-none focus:ring-2 focus:ring-natagora/40"
+                    className="underline text-natagora font-medium decoration-natagora/50 hover:decoration-2 hover:text-natagora/80 hover:decoration-inherit focus:outline-none focus:ring-2 focus:ring-natagora/40"
                   >
                     carte interactive des sauvetages.
                   </a>
                 </p>
                 <p className="pb-2">
                   Au début de chaque sortie, n'oubliez pas de démarrer une
-                  nouvelle session lors d'un nouveau comptage. Cliquez sur le
-                  "⟳" en haut à droite dans l'onglet "Compter".{' '}
+                  nouvelle session lors d'un nouveau comptage. Cliquez sur le "
+                  <span aria-hidden="true">⟳</span>
+                  <span className="sr-only">
+                    bouton "Nouvelle session de comptage"
+                  </span>
+                  " en haut à droite dans l'onglet "Compter".{' '}
                   <NavLink
                     to="/about"
                     title="A propos de l'application"
-                    className="underline text-natagora font-medium decoration-natagora/50 hover:decoration-2 hover:text-natagora/80 transition duration-400 ease-in-out hover:decoration-inherit focus:outline-none focus:ring-2 focus:ring-natagora/40"
+                    className="underline text-natagora font-medium decoration-natagora/50 hover:decoration-2 hover:text-natagora/80 hover:decoration-inherit focus:outline-none focus:ring-2 focus:ring-natagora/40"
                   >
                     En savoir plus&nbsp;?
                   </NavLink>
@@ -73,10 +79,10 @@ const Home = (): React.ReactNode => {
 
             <div className="pb-6 mb-6 md:border-b md:border-slate-200"></div>
 
-            <div className="flex space-x-4 text-base font-medium">
-              <div className="flex-auto flex space-x-4">
+            <div className="flex flex-col items-start gap-4 text-base font-medium md:flex-row">
+              <div className="flex-auto flex flex-col items-start gap-4 md:flex-row">
                 <NavLink
-                  className="px-6 py-2 font-semibold rounded-md bg-natagora text-white hover:bg-natagora/90 hover:shadow inline-flex relative focus:outline-none focus:ring-2 focus:ring-natagora/40"
+                  className="shrink-0 px-6 py-2 font-semibold rounded-md bg-natagora text-white hover:bg-natagora/90 hover:shadow inline-flex relative focus:outline-none focus:ring-2 focus:ring-natagora/40"
                   title="Compter des observations"
                   to="/obs"
                 >

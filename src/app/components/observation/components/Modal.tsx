@@ -1,5 +1,6 @@
 import * as React from 'react';
 import { GoX } from 'react-icons/go';
+import useRestoreFocus from '../../../../hooks/useRestoreFocus';
 
 type ModalType = {
   isOpen: boolean;
@@ -14,10 +15,17 @@ type ModalType = {
   children: React.ReactNode;
 };
 
+const FOCUSABLE =
+  'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
 const Modal = (props: ModalType): React.ReactNode => {
-  const { isOpen, type, onClose, header, children } = props;
+  const { isOpen, onClose, header, children } = props;
 
   const ref = React.useRef<HTMLDivElement | null>(null);
+  const titleId = React.useId();
+
+  // Give the focus back to the element which opened the modal
+  useRestoreFocus(isOpen);
 
   React.useEffect(() => {
     const handleBackdropClick = (event: MouseEvent) => {
@@ -30,6 +38,29 @@ const Modal = (props: ModalType): React.ReactNode => {
       if (event.key === 'Escape') {
         event.preventDefault();
         onClose();
+      }
+
+      // Focus trap (aria-modal): Tab must not leave the dialog
+      if (event.key === 'Tab' && ref.current) {
+        const focusables = Array.from(
+          ref.current.querySelectorAll<HTMLElement>(FOCUSABLE),
+        );
+        if (focusables.length === 0) return;
+
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        const active = document.activeElement;
+
+        if (!ref.current.contains(active)) {
+          event.preventDefault();
+          first.focus();
+        } else if (event.shiftKey && active === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && active === last) {
+          event.preventDefault();
+          first.focus();
+        }
       }
     };
 
@@ -50,23 +81,26 @@ const Modal = (props: ModalType): React.ReactNode => {
         <div
           ref={ref}
           role="dialog"
+          aria-modal="true"
+          aria-labelledby={titleId}
           className="items-center justify-center shadow-lg sm:max-w-xl w-full"
         >
-          <div className="w-full mx-auto overflow-hidden transition-all duration-350 transform bg-white divide-y divide-gray-100 shadow-2xl fixed bottom-0 sm:relative rounded-t-xl sm:rounded-xl max-h-[90vh] sm:max-h-full">
+          <div className="w-full mx-auto overflow-hidden bg-white divide-y divide-gray-100 shadow-2xl fixed bottom-0 sm:relative rounded-t-xl sm:rounded-xl max-h-[90vh] sm:max-h-full">
             <button
               type="button"
-              autoFocus={type === 'confirm'}
-              role="close"
-              aria-label="close"
+              autoFocus
+              aria-label="Fermer la fenêtre"
               onClick={onClose}
               className="absolute top-3 end-2.5 text-gray-400 bg-transparent hover:bg-gray-200 hover:text-gray-900 rounded-lg text-sm w-8 h-8 ms-auto inline-flex justify-center items-center focus:outline-none focus:ring-2 focus:ring-natagora/40"
             >
-              <GoX role="presentation" size="24" />
-              <span className="sr-only">Fermer la popup</span>
+              <GoX size="24" />
             </button>
 
             <div className="p-4">
-              <div className="flex flex-row items-center text-left">
+              <div
+                id={titleId}
+                className="flex flex-row items-center text-left"
+              >
                 {header}
               </div>
             </div>

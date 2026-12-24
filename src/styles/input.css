@@ -7,6 +7,5 @@ html {
 }
 
 body {
-  background: #f0f0f0;
-  font-family: 'Anek Malayalam', sans-serif;
+  @apply bg-[#f0f0f0] font-anek text-gray-800;
 }

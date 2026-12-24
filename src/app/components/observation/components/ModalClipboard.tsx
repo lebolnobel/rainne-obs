@@ -70,7 +70,7 @@ const ModalClipboard = (props: ModalClipboardProps): React.ReactNode => {
       header={
         <>
           <div className="text-2xl pr-4">
-            <GoCopy role="presentation" size="24" />
+            <GoCopy size="24" />
           </div>
           <div>
             <h3 className="flex-auto text-2xl mr-10 font-medium text-slate-900 uppercase">
@@ -91,25 +91,28 @@ const ModalClipboard = (props: ModalClipboardProps): React.ReactNode => {
           <div className="relative">
             <div
               ref={divRef}
-              className="col-span-6 bg-gray-50 border border-gray-300 text-gray-500 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 whitespace-pre-wrap break-words"
+              className="col-span-6 bg-gray-50 border border-gray-300 text-gray-500 text-sm rounded-lg block w-full p-2.5 whitespace-pre-wrap break-words"
               onClick={selectText}
             >
               {contentToCopy}
             </div>
             <button
-              className="absolute end-2 top-6 -translate-y-1/2 text-gray-500 hover:bg-gray-100 rounded-lg p-2 inline-flex items-center justify-center"
+              type="button"
+              aria-label={
+                copied ? 'Données copiées' : 'Copier dans le presse-papier'
+              }
+              className="absolute end-2 top-6 -translate-y-1/2 text-gray-500 hover:bg-gray-100 rounded-lg p-2 inline-flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-natagora/40"
               onClick={() => {
                 copyToClipboard(contentToCopy).catch((error) =>
                   console.error(error),
                 );
               }}
             >
-              {copied ? (
-                <GoCheck role="presentation" size="16" />
-              ) : (
-                <GoCopy role="presentation" size="16" />
-              )}
+              {copied ? <GoCheck size="16" /> : <GoCopy size="16" />}
             </button>
+            <span className="sr-only" role="status">
+              {copied ? 'Données copiées dans le presse-papier' : ''}
+            </span>
           </div>
         </div>
       </div>

@@ -7,7 +7,7 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        libre: ['"Anek Malaya"', ...defaultTheme.fontFamily.sans],
+        anek: ['"Anek Malayalam"', ...defaultTheme.fontFamily.sans],
       },
       colors: {
         natagora: '#a2b21c',

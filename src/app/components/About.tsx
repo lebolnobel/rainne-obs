@@ -1,10 +1,15 @@
 import * as React from 'react';
+import useDocumentTitle from '../../hooks/useDocumentTitle';
+import { MENU } from '../../utils/constants';
+import { scrollToTop } from '../../utils/misc';
 import { GoArrowRight } from 'react-icons/go';
 import { NavLink } from 'react-router-dom';
 
 const Learn = (): React.ReactNode => {
+  useDocumentTitle(MENU.ABOUT.title);
+
   React.useEffect(() => {
-    window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
+    scrollToTop();
   }, []);
 
   return (
@@ -24,7 +29,7 @@ const Learn = (): React.ReactNode => {
             <a
               href="https://www.natagora.be/sauvetage-des-batraciens"
               title="Sauvetage des batraciens"
-              className="underline text-natagora font-medium decoration-natagora/50 hover:decoration-2 hover:text-natagora/80 transition duration-400 ease-in-out hover:decoration-inherit focus:outline-none focus:ring-2 focus:ring-natagora/40"
+              className="underline text-natagora font-medium decoration-natagora/50 hover:decoration-2 hover:text-natagora/80 hover:decoration-inherit focus:outline-none focus:ring-2 focus:ring-natagora/40"
             >
               sauvetage des batraciens
             </a>
@@ -34,7 +39,7 @@ const Learn = (): React.ReactNode => {
             <a
               href="https://www.observations.be"
               title="Observations.be"
-              className="underline text-natagora font-medium decoration-natagora/50 hover:decoration-2 hover:text-natagora/80 transition duration-400 ease-in-out hover:decoration-inherit focus:outline-none focus:ring-2 focus:ring-natagora/40"
+              className="underline text-natagora font-medium decoration-natagora/50 hover:decoration-2 hover:text-natagora/80 hover:decoration-inherit focus:outline-none focus:ring-2 focus:ring-natagora/40"
             >
               Observations.be
             </a>
@@ -66,7 +71,7 @@ const Learn = (): React.ReactNode => {
               <a
                 href="https://observations.be/projects/16/locations/?"
                 title="Projet sur Observations.be"
-                className="underline text-natagora font-medium decoration-natagora/50 hover:decoration-2 hover:text-natagora/80 transition duration-400 ease-in-out hover:decoration-inherit focus:outline-none focus:ring-2 focus:ring-natagora/40"
+                className="underline text-natagora font-medium decoration-natagora/50 hover:decoration-2 hover:text-natagora/80 hover:decoration-inherit focus:outline-none focus:ring-2 focus:ring-natagora/40"
               >
                 "Amphibiens sur la route"
               </a>
@@ -79,7 +84,7 @@ const Learn = (): React.ReactNode => {
               <NavLink
                 to="/history"
                 title="Votre historique"
-                className="underline text-natagora font-medium decoration-natagora/50 hover:decoration-2 hover:text-natagora/80 transition duration-400 ease-in-out hover:decoration-inherit focus:outline-none focus:ring-2 focus:ring-natagora/40"
+                className="underline text-natagora font-medium decoration-natagora/50 hover:decoration-2 hover:text-natagora/80 hover:decoration-inherit focus:outline-none focus:ring-2 focus:ring-natagora/40"
               >
                 historique
               </NavLink>
@@ -100,10 +105,10 @@ const Learn = (): React.ReactNode => {
               <NavLink
                 className="px-6 py-2 font-semibold rounded-md bg-natagora text-white hover:bg-natagora/90 hover:shadow inline-flex relative focus:outline-none focus:ring-2 focus:ring-natagora/40"
                 title="Commencer à compter"
-                to="../obs"
+                to="/obs"
               >
                 Compter vos observations
-                <GoArrowRight role="presentation" size="24" className="ml-2" />
+                <GoArrowRight size="24" className="ml-2" />
               </NavLink>
             </div>
           </div>
@@ -119,7 +124,7 @@ const Learn = (): React.ReactNode => {
               <a
                 href="https://lionellebon.be"
                 title="Lionel Lebon"
-                className="underline text-natagora font-medium decoration-natagora/50 hover:decoration-2 hover:text-natagora/80 transition duration-400 ease-in-out hover:decoration-inherit focus:outline-none focus:ring-2 focus:ring-natagora/40"
+                className="underline text-natagora font-medium decoration-natagora/50 hover:decoration-2 hover:text-natagora/80 hover:decoration-inherit focus:outline-none focus:ring-2 focus:ring-natagora/40"
               >
                 Lionel Lebon
               </a>{' '}
@@ -127,7 +132,7 @@ const Learn = (): React.ReactNode => {
               <a
                 href="https://www.natagora.be/sauvetage-des-batraciens"
                 title="Opération de sauvetage des batraciens"
-                className="underline text-natagora font-medium decoration-natagora/50 hover:decoration-2 hover:text-natagora/80 transition duration-400 ease-in-out hover:decoration-inherit focus:outline-none focus:ring-2 focus:ring-natagora/40"
+                className="underline text-natagora font-medium decoration-natagora/50 hover:decoration-2 hover:text-natagora/80 hover:decoration-inherit focus:outline-none focus:ring-2 focus:ring-natagora/40"
               >
                 Natagora
               </a>
@@ -135,7 +140,7 @@ const Learn = (): React.ReactNode => {
               <a
                 href="https://github.com/lebolnobel/rainne-obs"
                 title="Github, rainne-obs"
-                className="underline text-natagora font-medium decoration-natagora/50 hover:decoration-2 hover:text-natagora/80 transition duration-400 ease-in-out hover:decoration-inherit focus:outline-none focus:ring-2 focus:ring-natagora/40"
+                className="underline text-natagora font-medium decoration-natagora/50 hover:decoration-2 hover:text-natagora/80 hover:decoration-inherit focus:outline-none focus:ring-2 focus:ring-natagora/40"
               >
                 GitHub
               </a>
@@ -147,7 +152,7 @@ const Learn = (): React.ReactNode => {
               <a
                 href="https://docs.google.com/forms/d/e/1FAIpQLSe8jvJ6d8oDc7l_PrgGx4LVjg-jvWD2-_msf-bpdDWvLAlAqQ/viewform?usp=dialog"
                 title="Remontez vos feedbacks"
-                className="underline text-natagora font-medium decoration-natagora/50 hover:decoration-2 hover:text-natagora/80 transition duration-400 ease-in-out hover:decoration-inherit focus:outline-none focus:ring-2 focus:ring-natagora/40"
+                className="underline text-natagora font-medium decoration-natagora/50 hover:decoration-2 hover:text-natagora/80 hover:decoration-inherit focus:outline-none focus:ring-2 focus:ring-natagora/40"
               >
                 feedbacks
               </a>{' '}
@@ -175,11 +180,11 @@ const Learn = (): React.ReactNode => {
             <a
               href="https://rainne.natagora.be"
               title="Rainne, Natagora"
-              className="text-natagora font-medium decoration-natagora/50 hover:decoration-2 hover:text-natagora/80 transition duration-400 ease-in-out hover:decoration-inherit focus:outline-none focus:ring-2 focus:ring-natagora/40"
+              className="text-natagora font-medium decoration-natagora/50 hover:decoration-2 hover:text-natagora/80 hover:decoration-inherit focus:outline-none focus:ring-2 focus:ring-natagora/40"
             >
               <img
                 src="./assets/img/rainne/logo.svg"
-                alt="Logo Rainne, Natagora"
+                alt=""
                 title="Rainne, Natagora"
                 loading="lazy"
               />
@@ -193,11 +198,11 @@ const Learn = (): React.ReactNode => {
             <a
               href="https://www.natagora.be"
               title="Natagora, ASBL"
-              className="text-natagora font-medium decoration-natagora/50 hover:decoration-2 hover:text-natagora/80 transition duration-400 ease-in-out hover:decoration-inherit focus:outline-none focus:ring-2 focus:ring-natagora/40"
+              className="text-natagora font-medium decoration-natagora/50 hover:decoration-2 hover:text-natagora/80 hover:decoration-inherit focus:outline-none focus:ring-2 focus:ring-natagora/40"
             >
               <img
                 src="./assets/img/natagora/logo.png"
-                alt="Logo Natagora, ASBL"
+                alt=""
                 title="Natagora, ASBL"
                 loading="lazy"
               />

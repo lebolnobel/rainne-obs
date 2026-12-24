@@ -1,12 +1,14 @@
 import * as React from 'react';
+import useDocumentTitle from '../../hooks/useDocumentTitle';
+import { MENU } from '../../utils/constants';
 import { GoArrowRight } from 'react-icons/go';
 import { species } from '../../utils/species';
-import { useNavigate } from 'react-router-dom';
+import { NavLink } from 'react-router-dom';
 
 const NOS_AMPHIBIENS_URL = 'https://www.natagora.be/download/39253';
 
 const Learn = (): React.ReactNode => {
-  const navigate = useNavigate();
+  useDocumentTitle(MENU.LEARN.title);
 
   return (
     <div className="container px-10 py-6 mx-auto md:rounded-lg shadow-sm text-gray-800 bg-gray-50">
@@ -29,11 +31,10 @@ const Learn = (): React.ReactNode => {
 
           <div className="w-full mt-4 mx-auto grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 space-y-4 sm:space-y-0">
             {Object.keys(species).map((sp, index) => (
-              <div
+              <NavLink
                 key={index}
-                tabIndex={0}
-                onClick={() => navigate(`/species/${sp}`)}
-                className="max-w-full border border-gray-200 rounded-lg hover:shadow hover:bg-slate-100 cursor-pointer focus:outline-none focus:ring-2 focus:ring-natagora/40"
+                to={`/species/${sp}`}
+                className="block max-w-full border border-gray-200 rounded-lg hover:shadow hover:bg-slate-100 cursor-pointer focus:outline-none focus:ring-2 focus:ring-natagora/40"
               >
                 <div className="relative h-48 md:h-36 rounded-lg group overflow-hidden">
                   <img
@@ -41,23 +42,23 @@ const Learn = (): React.ReactNode => {
                       species[sp]?.imageUrl ||
                       './assets/img/resources/placeholder.jpg'
                     }
-                    alt={species[sp].name}
+                    alt=""
                     title={species[sp].name}
                     loading="lazy"
-                    className="w-full h-full object-cover transition-transform duration-200 group-hover:scale-125"
+                    className="w-full h-full object-cover transition-transform duration-200 group-hover:scale-125 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
                   />
 
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/30 to-transparent">
                     <div className="absolute bottom-0 left-0 right-0 p-4">
                       <div className="flex items-center justify-between text-gray-200">
                         <div>
-                          <h3 className="text-lg italic">{species[sp].name}</h3>
+                          <h4 className="text-lg italic">{species[sp].name}</h4>
                         </div>
                       </div>
                     </div>
                   </div>
                 </div>
-              </div>
+              </NavLink>
             ))}
           </div>
         </div>
@@ -90,12 +91,11 @@ const Learn = (): React.ReactNode => {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  Nos amphibiens
-                  <GoArrowRight
-                    role="presentation"
-                    size="24"
-                    className="ml-2"
-                  />
+                  Nos amphibiens{' '}
+                  <span className="sr-only">
+                    (ouvre dans une nouvelle fenêtre)
+                  </span>
+                  <GoArrowRight size="24" className="ml-2" />
                 </a>
               </div>
             </div>
@@ -106,11 +106,10 @@ const Learn = (): React.ReactNode => {
           >
             <img
               src="./assets/img/resources/amphibiens.jpg"
-              alt="Nos amphibiens"
+              alt=""
               title="Nos amphibiens"
               loading="lazy"
             />
-            <figcaption className="sr-only">Nos amphibiens</figcaption>
           </figure>
         </div>
 
@@ -147,11 +146,7 @@ const Learn = (): React.ReactNode => {
                   <span className="sr-only">
                     (ouvre dans une nouvelle fenêtre)
                   </span>
-                  <GoArrowRight
-                    role="presentation"
-                    size="24"
-                    className="ml-2"
-                  />
+                  <GoArrowRight size="24" className="ml-2" />
                 </a>
               </div>
             </div>
@@ -162,11 +157,10 @@ const Learn = (): React.ReactNode => {
           >
             <img
               src="./assets/img/resources/batraciens.be.png"
-              alt="batraciens.be"
+              alt=""
               title="batraciens.be"
               loading="lazy"
             />
-            <figcaption className="sr-only">Nos amphibiens</figcaption>
           </figure>
         </div>
 
@@ -201,11 +195,7 @@ const Learn = (): React.ReactNode => {
                   <span className="sr-only">
                     (ouvre dans une nouvelle fenêtre)
                   </span>
-                  <GoArrowRight
-                    role="presentation"
-                    size="24"
-                    className="ml-2"
-                  />
+                  <GoArrowRight size="24" className="ml-2" />
                 </a>
               </div>
             </div>
@@ -233,7 +223,7 @@ const Learn = (): React.ReactNode => {
             <a
               href="mailto:salamandre@natagora.be"
               title="Contactez Natagora"
-              className="underline text-natagora font-medium decoration-natagora/50 hover:decoration-2 hover:text-natagora/80 transition duration-400 ease-in-out hover:decoration-inherit focus:outline-none focus:ring-2 focus:ring-natagora/40"
+              className="underline text-natagora font-medium decoration-natagora/50 hover:decoration-2 hover:text-natagora/80 hover:decoration-inherit focus:outline-none focus:ring-2 focus:ring-natagora/40"
             >
               salamandre@natagora.be
             </a>

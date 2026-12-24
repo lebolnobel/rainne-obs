@@ -122,3 +122,10 @@ export const Wind: WeatherObjType = {
 };
 
 export const Weather = { ...Rain, ...Wind };
+
+export const MENU = Object.freeze({
+  HOME: { to: '/', title: 'Accueil' },
+  OBS: { to: '/obs', title: 'Compter vos observations' },
+  LEARN: { to: '/learn', title: 'Apprendre' },
+  ABOUT: { to: '/about', title: 'À propos' },
+});
