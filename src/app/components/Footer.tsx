@@ -31,7 +31,7 @@ const Footer = (): React.ReactNode => {
       </p>
 
       <p>
-        Une erreur ? Une idée ? Contribuez au projet sur{' '}
+        Une erreur&nbsp;? Une idée&nbsp;? Contribuez au projet sur{' '}
         <a
           href="https://github.com/lebolnobel/rainne-obs"
           title="Github, rainne-obs"

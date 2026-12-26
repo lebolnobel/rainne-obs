@@ -218,8 +218,8 @@ const Learn = (): React.ReactNode => {
           </p>
 
           <p>
-            Vous avez trouvé une salamandre morte ? Prenez des photos et envoyer
-            un mail à{' '}
+            Vous avez trouvé une salamandre morte&nbsp;? Prenez des photos et
+            envoyer un mail à{' '}
             <a
               href="mailto:salamandre@natagora.be"
               title="Contactez Natagora"

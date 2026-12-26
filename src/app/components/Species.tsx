@@ -101,7 +101,7 @@ const Species = (): React.ReactNode => {
                 migration. En période nuptiale, d'autres critères peuvent
                 s'ajouter pour certaines espèces. Vous pourriez en rencontrer
                 durant vos sauvetages, mais les critères présentés restent
-                corrects. Ces fiches ont été réalisées sur base des{' '}
+                corrects. Ces contenus ont été réalisées sur base des{' '}
                 <a
                   href="https://rainne.natagora.be/herpetofaune/especes"
                   title="Rainne, Natagora"

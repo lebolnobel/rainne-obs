@@ -57,11 +57,11 @@ const Learn = (): React.ReactNode => {
             <p className="pb-2">
               Cette application remplace le bloc note traditionnel qui prend
               l'eau et qu'on salit. On a toujours notre téléphone sur soi alors
-              pourquoi ne pas l'utiliser ? Cette application permet de tenir le
-              compte du nombre d'individus rencontrés lors des sauvetages de
-              batraciens. L'application permet également de se remémorer les
-              critères d'identification des différentes espèces qu'on est
-              susceptible de rencontrer.
+              pourquoi ne pas l'utiliser&nbsp;? Cette application permet de
+              tenir le compte du nombre d'individus rencontrés lors des
+              sauvetages de batraciens. L'application permet également de se
+              remémorer les critères d'identification des différentes espèces
+              qu'on est susceptible de rencontrer.
             </p>
 
             <p className="pb-2">

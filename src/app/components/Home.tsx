@@ -29,11 +29,12 @@ const Home = (): React.ReactNode => {
               </h3>
               <div className="w-full flex-none text-base">
                 <p className="pb-2">
-                  Aidez-vous lors du comptage sur le terrain ! Cette application
-                  vous permet en quelques clics de garder le compte des
-                  individus que vous avez croisé lors de vos soirées pluvieuses,
-                  comme un bloc-note numérique. Une fois rentré·e au chaud, vous
-                  pourrez encoder les observations de votre site dans le projet{' '}
+                  Aidez-vous lors du comptage sur le terrain&nbsp;! Cette
+                  application vous permet en quelques clics de garder le compte
+                  des individus que vous avez croisé lors de vos soirées
+                  pluvieuses, comme un bloc-note numérique. Une fois rentré·e au
+                  chaud, vous pourrez encoder les observations de votre site
+                  dans le projet{' '}
                   <a
                     href="https://observations.be/projects/16/locations/?"
                     title="Projet sur Observations.be"
