@@ -5,6 +5,7 @@ import TemperaturePicker from './components/TemperaturePicker';
 import WeatherPicker from './components/WeatherPicker';
 import ModalClipboard from './components/ModalClipboard';
 import HeaderAction from './components/Action';
+import ModalDate from './components/ModalDate';
 import ModalSettings from './components/ModalSettings';
 import { GoCalendar, GoGear, GoNumber } from 'react-icons/go';
 import { RiResetLeftLine } from 'react-icons/ri';
@@ -50,7 +51,7 @@ const ObsHeader = (props: ObsHeaderProps): React.ReactNode => {
   } = props;
 
   const [modal, setModal] = React.useState<
-    null | 'session' | 'weather' | 'copy' | 'settings'
+    null | 'session' | 'weather' | 'copy' | 'settings' | 'date'
   >(null);
 
   function totalCounter(
@@ -107,9 +108,7 @@ const ObsHeader = (props: ObsHeaderProps): React.ReactNode => {
       label: 'Date',
       value: readableDate(weather.date),
       a11y: `Date : ${readableDate(weather.date)}. Modifier la date`,
-      action: () => {
-        alert('Vous ne pouvez pas encore changer la date');
-      },
+      action: () => setModal('date'),
     },
   ];
 
@@ -145,7 +144,7 @@ const ObsHeader = (props: ObsHeaderProps): React.ReactNode => {
               key={action.label}
               type="button"
               aria-label={action.a11y}
-              aria-haspopup={action.label !== 'Date' ? 'dialog' : undefined}
+              aria-haspopup="dialog"
               className="flex flex-col text-center items-center gap-2 w-1/5 transition-transform motion-reduce:transition-none rounded-xl cursor-pointer hover:scale-110 motion-reduce:hover:scale-100 focus:outline-none focus:ring-2 focus:ring-natagora/40"
               onClick={action.action}
             >
@@ -208,7 +207,6 @@ const ObsHeader = (props: ObsHeaderProps): React.ReactNode => {
 
               <div className="pt-6 flex items-center justify-end gap-x-4 mb-8 md:mb-0">
                 <button
-                  data-modal-hide="popup-modal"
                   type="button"
                   className="px-6 py-2 font-semibold rounded-md bg-natagora text-white hover:bg-natagora/90 hover:shadow inline-flex relative focus:outline-none focus:ring-2 focus:ring-natagora/40"
                   onClick={() => {
@@ -220,7 +218,6 @@ const ObsHeader = (props: ObsHeaderProps): React.ReactNode => {
                   Oui, une nouvelle session
                 </button>
                 <button
-                  data-modal-hide="popup-modal"
                   type="button"
                   className="py-2 px-6 font-semibold rounded-md border border-slate-200 hover:bg-slate-100 hover:shadow inline-flex relative focus:outline-none focus:ring-2 focus:ring-natagora/40"
                   onClick={onClose}
@@ -262,6 +259,31 @@ const ObsHeader = (props: ObsHeaderProps): React.ReactNode => {
             <ModalSettings
               settings={settings}
               onChange={(value) => setSettings(value)}
+              onClose={onClose}
+            />
+          </Modal>
+        )}
+
+        {modal === 'date' && (
+          <Modal
+            isOpen={true}
+            onClose={onClose}
+            header={
+              <>
+                <div className="text-2xl pr-4">
+                  <GoCalendar size="24" />
+                </div>
+                <div>
+                  <h3 className="flex-auto text-2xl mr-10 font-medium text-slate-900 uppercase">
+                    Date
+                  </h3>
+                </div>
+              </>
+            }
+          >
+            <ModalDate
+              date={weather.date}
+              onChange={(value) => handleWeatherChange('date', value)}
               onClose={onClose}
             />
           </Modal>

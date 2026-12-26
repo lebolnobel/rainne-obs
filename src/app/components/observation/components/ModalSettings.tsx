@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { GoChevronDown } from 'react-icons/go';
-import { SettingsType } from '../../../../utils/constants';
+import type { SettingsType } from '../../../../utils/constants';
 
 type ModalSettingsProps = {
   settings: SettingsType;
@@ -17,6 +17,14 @@ const ModalSettings = (props: ModalSettingsProps): React.ReactNode => {
     settings.siteType,
   );
 
+  const handleSubmit = () => {
+    onChange({
+      siteId: site || null,
+      siteType: siteType,
+    });
+    onClose();
+  };
+
   return (
     <>
       <section className="container mx-auto overflow-y-auto max-h-[60vh] overscroll-contain">
@@ -32,8 +40,8 @@ const ModalSettings = (props: ModalSettingsProps): React.ReactNode => {
                   Détails afin de pouvoir identifier votre site.
                 </p>
 
-                <div className="mt-6">
-                  <div className="">
+                <div>
+                  <div className="pt-6">
                     <label htmlFor="site-id">Site</label>
                     <div className="mt-2">
                       <div className="flex items-center rounded-md bg-white pl-3 border border-gray-300 focus-within:ring-2 focus-within:ring-natagora/40">
@@ -191,22 +199,13 @@ const ModalSettings = (props: ModalSettingsProps): React.ReactNode => {
 
       <div className="pt-8 flex items-center justify-end gap-x-4 mb-8 md:mb-0">
         <button
-          data-modal-hide="popup-modal"
           type="button"
           className="px-6 py-2 font-semibold rounded-md bg-natagora text-white hover:bg-natagora/90 hover:shadow inline-flex relative focus:outline-none focus:ring-2 focus:ring-natagora/40"
-          onClick={() => {
-            onChange &&
-              onChange({
-                siteId: site || null,
-                siteType: siteType,
-              });
-            onClose();
-          }}
+          onClick={handleSubmit}
         >
           Sauvegarder
         </button>
         <button
-          data-modal-hide="popup-modal"
           type="button"
           className="py-2 px-6 font-semibold rounded-md border border-slate-200 hover:bg-slate-100 hover:shadow inline-flex relative focus:outline-none focus:ring-2 focus:ring-natagora/40"
           onClick={onClose}
