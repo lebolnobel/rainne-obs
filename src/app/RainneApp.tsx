@@ -1,7 +1,7 @@
 import * as React from 'react';
 import { Outlet } from 'react-router-dom';
-import Nav from './components/Nav';
-import Footer from './components/Footer';
+import Nav from './components/generic/Nav';
+import Footer from './components/generic/Footer';
 
 const RainneApp = (): React.ReactNode => {
   const ref = React.useRef<HTMLDivElement | null>(null);
