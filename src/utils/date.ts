@@ -2,7 +2,9 @@ type DateInput = Date | string | number;
 
 function toDate(input: DateInput): Date {
   if (!input) return new Date();
-  return input instanceof Date ? input : new Date(input);
+
+  const date = input instanceof Date ? input : new Date(input);
+  return Number.isNaN(date?.getTime()) ? new Date() : date;
 }
 
 const shortFormatter = new Intl.DateTimeFormat('fr-BE', {

@@ -68,7 +68,6 @@ const ModalSettings = (props: ModalSettingsProps): React.ReactNode => {
                       pouvez retrouver l'information sur la carte dynamique sur{' '}
                       <a
                         href="https://www.natagora.be/sauvetage-des-batraciens"
-                        title="batraciens.be"
                         className="underline text-natagora decoration-natagora/50 hover:decoration-2 hover:text-natagora/80 hover:decoration-inherit focus:outline-none focus:ring-2 focus:ring-natagora/40"
                       >
                         batraciens.be

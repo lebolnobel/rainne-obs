@@ -580,7 +580,7 @@ export const species: { [key: string]: SpeciesType } = {
       {
         x: 50,
         y: 45,
-        title: 'Peau',
+        title: 'Plis',
         description: 'Plis dorso-latéraux',
       },
     ],

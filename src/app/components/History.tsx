@@ -42,7 +42,6 @@ const History = (): React.ReactNode => {
             Observations.be.{' '}
             <NavLink
               to="/about"
-              title="A propos de l'application"
               className="underline text-natagora font-medium decoration-natagora/50 hover:decoration-2 hover:text-natagora/80 hover:decoration-inherit focus:outline-none focus:ring-2 focus:ring-natagora/40"
             >
               En savoir plus ?
@@ -164,7 +163,6 @@ const History = (): React.ReactNode => {
             <button
               type="button"
               className="px-6 py-2 font-semibold rounded-md bg-red-700 text-white hover:bg-red-600 hover:shadow inline-flex relative focus:outline-none focus:ring-2 focus:ring-red-400/40"
-              title="Réinitialiser votre historique"
               onClick={() => setArchives(/*defaultArchives*/ [])}
             >
               Réinitialiser votre historique

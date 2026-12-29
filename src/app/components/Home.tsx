@@ -1,9 +1,14 @@
 import * as React from 'react';
 import useDocumentTitle from '../../hooks/useDocumentTitle';
 import { NavLink } from 'react-router-dom';
+import { scrollToTop } from '../../utils/misc';
 
 const Home = (): React.ReactNode => {
   useDocumentTitle();
+
+  React.useEffect(() => {
+    scrollToTop();
+  }, []);
 
   return (
     <div className="container px-10 py-6 mx-auto md:rounded-lg shadow-sm text-gray-800 bg-gray-50">
@@ -17,7 +22,6 @@ const Home = (): React.ReactNode => {
             <img
               src="/assets/img/rainne/logo.svg"
               alt=""
-              title="Raînne"
               className="absolute inset-0 w-full object-cover"
               loading="lazy"
             />
@@ -37,7 +41,6 @@ const Home = (): React.ReactNode => {
                   dans le projet{' '}
                   <a
                     href="https://observations.be/projects/16/locations/?"
-                    title="Projet sur Observations.be"
                     className="underline text-natagora font-medium decoration-natagora/50 hover:decoration-2 hover:text-natagora/80 hover:decoration-inherit focus:outline-none focus:ring-2 focus:ring-natagora/40"
                   >
                     "Amphibiens sur la route"
@@ -46,7 +49,6 @@ const Home = (): React.ReactNode => {
                   de votre site, repris sur la{' '}
                   <a
                     href="https://www.natagora.be/sauvetage-des-batraciens"
-                    title="Carte interactives de l'ensemble des sites de sauvetage de batraciens"
                     className="underline text-natagora font-medium decoration-natagora/50 hover:decoration-2 hover:text-natagora/80 hover:decoration-inherit focus:outline-none focus:ring-2 focus:ring-natagora/40"
                   >
                     carte interactive des sauvetages.
@@ -62,7 +64,6 @@ const Home = (): React.ReactNode => {
                   " en haut à droite dans l'onglet "Compter".{' '}
                   <NavLink
                     to="/about"
-                    title="A propos de l'application"
                     className="underline text-natagora font-medium decoration-natagora/50 hover:decoration-2 hover:text-natagora/80 hover:decoration-inherit focus:outline-none focus:ring-2 focus:ring-natagora/40"
                   >
                     En savoir plus&nbsp;?
@@ -84,7 +85,6 @@ const Home = (): React.ReactNode => {
               <div className="flex-auto flex flex-col items-start gap-4 md:flex-row">
                 <NavLink
                   className="shrink-0 px-6 py-2 font-semibold rounded-md bg-natagora text-white hover:bg-natagora/90 hover:shadow inline-flex relative focus:outline-none focus:ring-2 focus:ring-natagora/40"
-                  title="Compter des observations"
                   to="/obs"
                 >
                   Compter vos observations !

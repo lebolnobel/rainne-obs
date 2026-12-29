@@ -1,6 +1,6 @@
 import * as React from 'react';
 import HotspotPoint from './learn/HotspotPoint';
-import Image from './Image';
+import Image from './generic/Image';
 import ErrorPage from './ErrorPage';
 import useDocumentTitle from '../../hooks/useDocumentTitle';
 import { NavLink } from 'react-router-dom';
@@ -104,7 +104,6 @@ const Species = (): React.ReactNode => {
                 corrects. Ces contenus ont été réalisées sur base des{' '}
                 <a
                   href="https://rainne.natagora.be/herpetofaune/especes"
-                  title="Rainne, Natagora"
                   className="text-natagora decoration-natagora/50 hover:decoration-2 hover:text-natagora/80 hover:decoration-inherit focus:outline-none focus:ring-2 focus:ring-natagora/40"
                 >
                   fiches
@@ -116,7 +115,6 @@ const Species = (): React.ReactNode => {
             <div className="mx-auto text-center space-x-4 mt-6 text-base font-medium">
               <NavLink
                 to="/obs"
-                title="Revenir à mes observations"
                 className="px-6 py-2 inline-flex font-semibold rounded-md border border-slate-200 hover:bg-slate-100 hover:shadow focus:outline-none focus:ring-2 focus:ring-natagora/40"
               >
                 <GoArrowLeft size="24" className="mr-2" />

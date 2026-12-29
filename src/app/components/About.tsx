@@ -14,7 +14,7 @@ const Learn = (): React.ReactNode => {
 
   return (
     <div className="container px-10 py-6 mx-auto md:rounded-lg shadow-sm text-gray-800 bg-gray-50">
-      <section className="mx-auto text-base">
+      <section className="mx-auto text-base pb-6">
         <h2 className="text-slate-500 uppercase">
           À propos de l'application de comptage
         </h2>
@@ -28,22 +28,26 @@ const Learn = (): React.ReactNode => {
             opérations de{' '}
             <a
               href="https://www.natagora.be/sauvetage-des-batraciens"
-              title="Sauvetage des batraciens"
               className="underline text-natagora font-medium decoration-natagora/50 hover:decoration-2 hover:text-natagora/80 hover:decoration-inherit focus:outline-none focus:ring-2 focus:ring-natagora/40"
+              target="_blank"
+              rel="noopener noreferrer"
             >
               sauvetage des batraciens
             </a>
-            , une initiative de Natagora. Cette application permet de facilement
+            <span className="sr-only"> (ouvre dans une nouvelle fenêtre)</span>,
+            une initiative de Natagora. Cette application permet de facilement
             faire le compte des batraciens présents sur le site. Une fois la
             session terminée, les données devront être encodées sur le site{' '}
             <a
               href="https://www.observations.be"
-              title="Observations.be"
               className="underline text-natagora font-medium decoration-natagora/50 hover:decoration-2 hover:text-natagora/80 hover:decoration-inherit focus:outline-none focus:ring-2 focus:ring-natagora/40"
+              target="_blank"
+              rel="noopener noreferrer"
             >
               Observations.be
             </a>
-            . A titre informatif, pour l'heure, la plateforme Observations.be ne
+            <span className="sr-only"> (ouvre dans une nouvelle fenêtre)</span>.
+            A titre informatif, pour l'heure, la plateforme Observations.be ne
             permet pas de connexion directe par une application tierce et donc
             un synchronisation automatique.
           </div>
@@ -70,11 +74,16 @@ const Learn = (): React.ReactNode => {
               les observations de votre site dans le projet{' '}
               <a
                 href="https://observations.be/projects/16/locations/?"
-                title="Projet sur Observations.be"
                 className="underline text-natagora font-medium decoration-natagora/50 hover:decoration-2 hover:text-natagora/80 hover:decoration-inherit focus:outline-none focus:ring-2 focus:ring-natagora/40"
+                target="_blank"
+                rel="noopener noreferrer"
               >
                 "Amphibiens sur la route"
               </a>
+              <span className="sr-only">
+                {' '}
+                (ouvre dans une nouvelle fenêtre)
+              </span>
               , sur Observations.be. Gardez à l'esprit que{' '}
               <strong>
                 lorsque vous démarrez une nouvelle session, les données seront
@@ -83,7 +92,6 @@ const Learn = (): React.ReactNode => {
               (elles restent disponibles dans l'
               <NavLink
                 to="/history"
-                title="Votre historique"
                 className="underline text-natagora font-medium decoration-natagora/50 hover:decoration-2 hover:text-natagora/80 hover:decoration-inherit focus:outline-none focus:ring-2 focus:ring-natagora/40"
               >
                 historique
@@ -104,7 +112,6 @@ const Learn = (): React.ReactNode => {
             <div className="text-center mx-auto w-3/4 mt-6 font-medium">
               <NavLink
                 className="px-6 py-2 font-semibold rounded-md bg-natagora text-white hover:bg-natagora/90 hover:shadow inline-flex relative focus:outline-none focus:ring-2 focus:ring-natagora/40"
-                title="Commencer à compter"
                 to="/obs"
               >
                 Compter vos observations
@@ -116,46 +123,67 @@ const Learn = (): React.ReactNode => {
 
         <div className="pt-10">
           <h3 className="text-2xl font-medium text-slate-900 mb-2 uppercase">
-            Kesako ?
+            Qui développe ce projet ?
           </h3>
           <div className="">
             <p className="pb-2">
               Cette application a été créée par{' '}
               <a
                 href="https://lionellebon.be"
-                title="Lionel Lebon"
                 className="underline text-natagora font-medium decoration-natagora/50 hover:decoration-2 hover:text-natagora/80 hover:decoration-inherit focus:outline-none focus:ring-2 focus:ring-natagora/40"
+                target="_blank"
+                rel="noopener noreferrer"
               >
                 Lionel Lebon
-              </a>{' '}
+              </a>
+              <span className="sr-only">
+                {' '}
+                (ouvre dans une nouvelle fenêtre)
+              </span>{' '}
               dans le cadre des sauvetages de batraciens organisé par{' '}
               <a
                 href="https://www.natagora.be/sauvetage-des-batraciens"
-                title="Opération de sauvetage des batraciens"
                 className="underline text-natagora font-medium decoration-natagora/50 hover:decoration-2 hover:text-natagora/80 hover:decoration-inherit focus:outline-none focus:ring-2 focus:ring-natagora/40"
+                target="_blank"
+                rel="noopener noreferrer"
               >
                 Natagora
               </a>
+              <span className="sr-only">
+                {' '}
+                (ouvre dans une nouvelle fenêtre)
+              </span>
               . Le code source est disponible sur{' '}
               <a
                 href="https://github.com/lebolnobel/rainne-obs"
-                title="Github, rainne-obs"
                 className="underline text-natagora font-medium decoration-natagora/50 hover:decoration-2 hover:text-natagora/80 hover:decoration-inherit focus:outline-none focus:ring-2 focus:ring-natagora/40"
+                target="_blank"
+                rel="noopener noreferrer"
               >
                 GitHub
               </a>
-              .
+              <span className="sr-only">
+                {' '}
+                (ouvre dans une nouvelle fenêtre)
+              </span>{' '}
+              où vous pourrez contribuer au projet, corriger une erreur ou
+              suggérer une amélioration.
             </p>
 
             <p className="pb-2">
               Vous pouvez contribuer à cette application en remontant vos{' '}
               <a
                 href="https://docs.google.com/forms/d/e/1FAIpQLSe8jvJ6d8oDc7l_PrgGx4LVjg-jvWD2-_msf-bpdDWvLAlAqQ/viewform?usp=dialog"
-                title="Remontez vos feedbacks"
                 className="underline text-natagora font-medium decoration-natagora/50 hover:decoration-2 hover:text-natagora/80 hover:decoration-inherit focus:outline-none focus:ring-2 focus:ring-natagora/40"
+                target="_blank"
+                rel="noopener noreferrer"
               >
                 feedbacks
-              </a>{' '}
+              </a>
+              <span className="sr-only">
+                {' '}
+                (ouvre dans une nouvelle fenêtre)
+              </span>{' '}
               d'utilisation.
             </p>
           </div>
@@ -176,38 +204,38 @@ const Learn = (): React.ReactNode => {
         </div>
 
         <div className="flex flex-col sm:flex-row space-y-8 sm:space-y-0 mt-8">
-          <figure className="text-center mx-auto px-8 w-48" role="none">
+          <figure className="text-center mx-auto px-8 w-48">
             <a
               href="https://rainne.natagora.be"
-              title="Rainne, Natagora"
               className="text-natagora font-medium decoration-natagora/50 hover:decoration-2 hover:text-natagora/80 hover:decoration-inherit focus:outline-none focus:ring-2 focus:ring-natagora/40"
+              target="_blank"
+              rel="noopener noreferrer"
             >
-              <img
-                src="./assets/img/rainne/logo.svg"
-                alt=""
-                title="Rainne, Natagora"
-                loading="lazy"
-              />
+              <img src="./assets/img/rainne/logo.svg" alt="" loading="lazy" />
               <figcaption className="mt-2 text-sm text-center text-gray-500">
                 Rainne, Pôle herpétologique
+                <span className="sr-only">
+                  {' '}
+                  (ouvre dans une nouvelle fenêtre)
+                </span>
               </figcaption>
             </a>
           </figure>
 
-          <figure className="text-center mx-auto px-8 w-48" role="none">
+          <figure className="text-center mx-auto px-8 w-48">
             <a
               href="https://www.natagora.be"
-              title="Natagora, ASBL"
               className="text-natagora font-medium decoration-natagora/50 hover:decoration-2 hover:text-natagora/80 hover:decoration-inherit focus:outline-none focus:ring-2 focus:ring-natagora/40"
+              target="_blank"
+              rel="noopener noreferrer"
             >
-              <img
-                src="./assets/img/natagora/logo.png"
-                alt=""
-                title="Natagora, ASBL"
-                loading="lazy"
-              />
+              <img src="./assets/img/natagora/logo.png" alt="" loading="lazy" />
               <figcaption className="mt-2 text-sm text-center text-gray-500">
                 Natagora, ASBL
+                <span className="sr-only">
+                  {' '}
+                  (ouvre dans une nouvelle fenêtre)
+                </span>
               </figcaption>
             </a>
           </figure>

@@ -30,11 +30,7 @@ const HotspotPoint = (props: HotspotPointProps): React.ReactNode => {
             type="button"
             aria-pressed={display}
             aria-label="Afficher les aides à l'identification"
-            title={
-              display
-                ? "Cacher les aides à l'identification"
-                : "Afficher les aides à l'identification"
-            }
+            title="Afficher les aides à l'identification"
             className="absolute z-10 right-4 top-4 shadow-card w-10 h-10 mx-auto cursor-pointer select-none rounded-md bg-gray-50 bg-opacity-25 hover:bg-opacity-40 focus:outline-none focus:ring-2 focus:ring-natagora/40"
             onClick={toggleDisplay}
           >

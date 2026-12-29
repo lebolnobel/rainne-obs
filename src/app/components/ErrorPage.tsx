@@ -1,11 +1,12 @@
 import * as React from 'react';
+import useDocumentTitle from '../../hooks/useDocumentTitle';
 import {
   useRouteError,
   isRouteErrorResponse,
   NavLink,
   useNavigate,
 } from 'react-router-dom';
-import useDocumentTitle from '../../hooks/useDocumentTitle';
+import { scrollToTop } from '../../utils/misc';
 
 type ErrorPageProps = {
   statusCode?: number;
@@ -22,6 +23,10 @@ const ErrorPage = (props: ErrorPageProps): React.ReactNode => {
   useDocumentTitle(
     resolvedStatusCode === 404 ? 'Page introuvable' : 'Une erreur est survenue',
   );
+
+  React.useEffect(() => {
+    scrollToTop();
+  }, []);
 
   let errorMessage = message ?? 'Ahem...';
 
@@ -57,7 +62,6 @@ const ErrorPage = (props: ErrorPageProps): React.ReactNode => {
           <div className="flex gap-4 justify-center">
             <NavLink
               to="/"
-              title="Retour à l'accueil"
               className="px-6 py-2 font-semibold rounded-md bg-natagora text-white hover:bg-natagora/90 hover:shadow focus:outline-none focus:ring-2 focus:ring-natagora/40"
             >
               Retour

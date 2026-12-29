@@ -111,7 +111,6 @@ const Obs = (): React.ReactNode => {
             pouvez également{' '}
             <NavLink
               to="/history"
-              title="Rainne, Natagora"
               className="text-natagora decoration-natagora/50 hover:decoration-2 hover:text-natagora/80 hover:decoration-inherit focus:outline-none focus:ring-2 focus:ring-natagora/40"
             >
               voir votre historique

@@ -4,11 +4,16 @@ import { MENU } from '../../utils/constants';
 import { GoArrowRight } from 'react-icons/go';
 import { species } from '../../utils/species';
 import { NavLink } from 'react-router-dom';
+import { scrollToTop } from '../../utils/misc';
 
 const NOS_AMPHIBIENS_URL = 'https://www.natagora.be/download/39253';
 
 const Learn = (): React.ReactNode => {
   useDocumentTitle(MENU.LEARN.title);
+
+  React.useEffect(() => {
+    scrollToTop();
+  }, []);
 
   return (
     <div className="container px-10 py-6 mx-auto md:rounded-lg shadow-sm text-gray-800 bg-gray-50">
@@ -43,7 +48,6 @@ const Learn = (): React.ReactNode => {
                       './assets/img/resources/placeholder.jpg'
                     }
                     alt=""
-                    title={species[sp].name}
                     loading="lazy"
                     className="w-full h-full object-cover transition-transform duration-200 group-hover:scale-125 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
                   />
@@ -86,7 +90,6 @@ const Learn = (): React.ReactNode => {
               <div className="flex-auto flex space-x-4">
                 <a
                   href={NOS_AMPHIBIENS_URL}
-                  title="batraciens.be"
                   className="px-6 py-2 inline-flex font-semibold rounded-md border border-slate-200 hover:bg-slate-100 hover:shadow focus:outline-none focus:ring-2 focus:ring-natagora/40"
                   target="_blank"
                   rel="noopener noreferrer"
@@ -107,7 +110,6 @@ const Learn = (): React.ReactNode => {
             <img
               src="./assets/img/resources/amphibiens.jpg"
               alt=""
-              title="Nos amphibiens"
               loading="lazy"
             />
           </figure>
@@ -137,7 +139,6 @@ const Learn = (): React.ReactNode => {
               <div className="flex-auto flex space-x-4">
                 <a
                   href="https://www.natagora.be/sauvetage-des-batraciens"
-                  title="batraciens.be"
                   className="px-6 py-2 inline-flex font-semibold rounded-md border border-slate-200 hover:bg-slate-100 hover:shadow focus:outline-none focus:ring-2 focus:ring-natagora/40"
                   target="_blank"
                   rel="noopener noreferrer"
@@ -158,7 +159,6 @@ const Learn = (): React.ReactNode => {
             <img
               src="./assets/img/resources/batraciens.be.png"
               alt=""
-              title="batraciens.be"
               loading="lazy"
             />
           </figure>
@@ -186,7 +186,6 @@ const Learn = (): React.ReactNode => {
               <div className="flex-auto flex space-x-4">
                 <a
                   href="https://rainne.natagora.be/simpliquer/biosecurite"
-                  title="En savoir plus sur la biosécurité"
                   className="px-6 py-2 inline-flex font-semibold rounded-md border border-slate-200 hover:bg-slate-100 hover:shadow focus:outline-none focus:ring-2 focus:ring-natagora/40"
                   target="_blank"
                   rel="noopener noreferrer"
@@ -222,7 +221,6 @@ const Learn = (): React.ReactNode => {
             envoyer un mail à{' '}
             <a
               href="mailto:salamandre@natagora.be"
-              title="Contactez Natagora"
               className="underline text-natagora font-medium decoration-natagora/50 hover:decoration-2 hover:text-natagora/80 hover:decoration-inherit focus:outline-none focus:ring-2 focus:ring-natagora/40"
             >
               salamandre@natagora.be
